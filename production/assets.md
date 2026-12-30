@@ -18,7 +18,7 @@ All original creative work is credited to the AZRA production. Working files and
 
 The two Tripo jobs used the director's logged-in studio account. The plan view showed Max during production. Review [Tripo’s distribution guidance](https://www.tripo3d.ai/help/privacy-policy/how-to-use-tripo-models-commercially) for applicable terms. No third-party gallery models were used.
 
-The creator has not selected a project-wide open-source license. Availability of working code and MIT dependencies does not itself grant a license to the full work. Keep this handoff private until release approval.
+AZRA is released under the [MIT License](../LICENSE). Third-party components retain their own [licenses](../NOTICES.md).
 
 ## Extended cut
 

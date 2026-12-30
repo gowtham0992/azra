@@ -75,6 +75,7 @@ for(const p of Object.keys(result.metafile.inputs)){
   assert.doesNotMatch(p,/game\/main\.mjs|\.test\.mjs/)
 }
 const bundle=result.outputFiles[0].text
+const projectLicense=await text(join(root,'LICENSE'))
 const license=await text(join(root,'node_modules/three/LICENSE'))
 const css=await text(join(src,'stage.css'))
 const template=await text(join(src,'index.html'))
@@ -109,7 +110,7 @@ function assets(types,doc){
   }
 }
 const types=Object.fromEntries([...files].map(([name,f])=>[name,f.type]))
-const code=offline=>'/*! Three.js\n'+license+'*/\nconst __azraAsset=('+assets.toString()+')('+
+const code=offline=>'/*! AZRA\n'+projectLicense+'*/\n/*! Three.js\n'+license+'*/\nconst __azraAsset=('+assets.toString()+')('+
   JSON.stringify(types)+','+(offline?'document':'null')+');\n'+bundle
 
 const page=template
@@ -134,7 +135,8 @@ async function ensure(path,allowed){
     assert.ok(allowed.includes(e.name)&&!e.isSymbolicLink(),'Unexpected release entry: '+e.name)
   }
 }
-await ensure(site,['index.html','story.js','assets'])
+await ensure(site,['index.html','story.js','assets','LICENSE.txt'])
+await writeFile(join(site,'LICENSE.txt'),projectLicense)
 await ensure(join(site,'assets'),names)
 for(const [name,{bytes}] of files)await writeFile(join(site,'assets',name),bytes)
 await writeFile(join(site,'story.js'),code(false))
@@ -168,7 +170,7 @@ assert.equal(payloads.size,0)
 
 // A ZIP built from explicit entries only. Finder metadata on removable
 // drives (._ files) must never become part of the deployable site.
-const entries={'index.html':Buffer.from(hosted),'story.js':Buffer.from(code(false))}
+const entries={'LICENSE.txt':Buffer.from(projectLicense),'index.html':Buffer.from(hosted),'story.js':Buffer.from(code(false))}
 for(const [name,{bytes}] of files)entries['assets/'+name]=bytes
 const archive=zipSync(entries,{level:6,mtime:new Date(2000,0,1)})
 const zipFile=join(dist,'AZRA-site.zip')

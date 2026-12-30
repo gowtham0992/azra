@@ -58,3 +58,7 @@ The included plates document both the original model studies and compact assets.
 ## Hosting
 
 The build emits a static site in `dist/site` with relative asset URLs for a project subpath. To publish on GitHub Pages, choose GitHub Actions as the Pages source in the repository settings, then run the manual **Publish AZRA to GitHub Pages** workflow on main. Ordinary pushes do not deploy. Only the contents of `dist/site` are included in the Pages artifact.
+
+## License
+
+AZRA is released under the [MIT License](LICENSE). Copyright © 2026 Gowtham Sarveswaran. See [dependency notices](NOTICES.md) for third-party licenses.
