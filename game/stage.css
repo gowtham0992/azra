@@ -64,3 +64,16 @@ input{width:min(15vw,210px);cursor:pointer;accent-color:var(--warm)}
 #knock:active,.eyelet:active{background:#ffe8c357}
 
 #retake{position:absolute;right:3vw;bottom:4vh}#threading:not([hidden])~#dock{padding-bottom:2vh}#threading:not([hidden])~#dock #hint{margin-bottom:4px}
+
+/* Keep the puppets and bridge clear in the center of the frame. */
+#card{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:0 4.4vw 5.3vh;background:linear-gradient(0deg,#080a10ef,transparent 34%);gap:14px}
+#card h1{font-size:clamp(35px,5vw,76px);margin:0;letter-spacing:.18em}
+#card p{font-size:clamp(15px,1.6vw,23px);margin:5px 0 0}
+#card .actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#card #resume{margin:0;background:#0c1018b8;border:1px solid #ffdc9145;border-radius:30px}
+#loop{position:absolute;right:3.4vw;top:4vh;border-radius:50%;font:600 15px Georgia;padding:0;width:40px;height:40px}
+@media(max-width:600px){
+ #card{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 12px 4vh;background:linear-gradient(0deg,#080a10fc,transparent 42%)}
+ #card .actions{gap:4px}
+ #card h1{margin-left:.18em}
+}

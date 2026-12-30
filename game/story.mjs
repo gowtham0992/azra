@@ -13,7 +13,8 @@ import {orchestra} from './orchestra.mjs'
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search)
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const lens=$('lens'), pins=[$('pin'),$('pin2')],skip=$('skip'),run=$('run'),bar=$('timeline')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)')
+let reduced=motionPreference.matches
 const music=orchestra()
 let stage,azra,film,suite
 try{
@@ -40,6 +41,38 @@ const cues=['Open the compass','Play take','Let him go']
 const notices=['Seat the pin in the small gold ring.','Try another take.','Follow the two lights.']
 let act=0,p=initial(),age=0,mode='ready',scrub=2,undo=[],held=null,muted=false,auto=false,last=0,dirty=true,selected=0,paused=false
 let take=null,smoothFlight=true,recording=false
+// A separate eight-second, silent take. Never edits or saves the player's pose.
+const trailer=initial()
+trailer.pin={x:socket.x,y:socket.y};trailer.wind=74
+trailer.catch={x:0,y:0,spread:.86}
+let looping=!reduced, previewAge=0, exposed=-1
+function setLoop(on){
+  looping=on
+  const button=$('loop')
+  button.title=on?'Pause preview':'Play preview'
+  button.setAttribute('aria-label',button.title)
+  button.textContent=on?'Ⅱ':'▷'
+  dirty=true
+}
+setLoop(looping)
+$('loop').onclick=()=>setLoop(!looping)
+motionPreference.addEventListener('change',e=>{
+  reduced=e.matches
+  if(reduced){previewAge=0;setLoop(false)}
+})
+function preview(dt){
+  if(looping)previewAge=(previewAge+dt)%8
+  const k=Math.floor(previewAge*24)
+  if(!dirty&&k===exposed)return
+  exposed=k
+  if(!looping&&k===0)film.frame(0,'cover',3.21,trailer,0,false)
+  else if(k<52)film.frame(0,'play',5.59+k/24,trailer,0,true)
+  else if(k<138)film.frame(1,'in',(k-52)*6.6/86,trailer,0,true)
+  else film.frame(1,'play',3.58+(k-138)/24,trailer,0,true)
+  dirty=false
+  $('load').hidden=true
+  measure?.(performance.now(),false)
+}
 $('motion').onclick=()=>{
   smoothFlight=!smoothFlight;film.smooth(smoothFlight);dirty=true
   $('motion').textContent=smoothFlight?'Smooth flight':'Stepped flight'
@@ -261,6 +294,7 @@ document.addEventListener('visibilitychange',()=>{
 function update(now){
   if(paused)return
   const dt=last?Math.min((now-last)/1000,.25):0;last=now
+  if(mode==='ready'){preview(dt);return}
   if(mode==='in'||mode==='play')adapt(dt)
   if(suite.active()){suite.update(dt);capture?.(now,suite.part()==="sew"||suite.part()==="knock"?"edit":"room");measure?.(now,!!suite.part());return}
   age+=dt
@@ -271,9 +305,8 @@ function update(now){
   }
   if(suite.active())return
   if(mode==='miss'&&age>=1.16)advance()
-  if(!capture&&!dirty&&(mode==='ready'||mode==='edit'&&age>1.8&&(act!==0||valid(0,p))||mode==='end')){capture?.(now,mode);return}
-  if(mode==='ready')film.frame(0,'cover',3.21,p,0,false)
-  else if(mode==='end')suite.endCard(take)
+  if(!capture&&!dirty&&(mode==='edit'&&age>1.8&&(act!==0||valid(0,p))||mode==='end')){capture?.(now,mode);return}
+  if(mode==='end')suite.endCard(take)
   else film.frame(act,mode,reduced&&mode==='edit'?2:age,p,scrub,auto)
   const subtitle=$('line')
   const line=mode==='in'?[
