@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.cache/
+.DS_Store
+._*
+*.log
+.env*
+*.blend*
+*.dat
+*.webm
+*.mp4
+audio-private/
+evidence/
+backups/
+submission/

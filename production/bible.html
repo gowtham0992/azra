@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZRA · A universe between frames · Production bible</title>
+<style>
+:root{--paper:#f4eee1;--ink:#142e39;--muted:#4b5d60;--rust:#91361e;--rule:#bcb7a9;--gold:#ffd479;--sea:#0b222b;--side:clamp(1.15rem,6vw,6.5rem);--gap:clamp(1.5rem,4.7vw,5rem)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.02rem/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(100% - 2*var(--side),74rem);margin-inline:auto}
+h1,h2,h3,p,figure,dl,ol,ul{margin:0}
+h1,h2,h3,.lead,.deck,.folio{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(4.4rem,13vw,11rem);letter-spacing:.118em;line-height:.96;margin-left:-.035em}
+h2{font-size:clamp(2.3rem,5.3vw,4.55rem);line-height:1.04;letter-spacing:-.043em;margin:.6rem 0 1.2rem}
+h3{font-size:clamp(1.47rem,2.25vw,2rem);line-height:1.15;letter-spacing:-.025em;margin-bottom:.65rem}
+p+p{margin-top:.85rem}
+p{max-width:68ch;text-wrap:pretty}
+a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--rust);text-decoration-thickness:2px}
+a:focus-visible,audio:focus-visible{outline:3px solid #da541c;outline-offset:5px}
+.skip{position:absolute;top:-24rem;left:1rem;padding:.5rem;background:white;color:var(--ink);z-index:2}
+.skip:focus{top:1rem}
+a:has(img){display:block}
+img,svg{display:block;max-width:100%;height:auto}
+img{width:100%}
+figcaption,.fine{font-size:.87rem;line-height:1.5;color:var(--muted)}
+figcaption{margin-top:.7rem}
+figcaption b{margin-right:.45rem}
+.code,.label,figcaption b,dt,.shots small,.marker,nav,footer,code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.label,figcaption b,.marker,.shots small,nav,footer{font-size:.76rem;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.label,figcaption b,.marker,.shots small{color:var(--rust)}
+.lead{font-size:clamp(1.28rem,2.3vw,1.8rem);line-height:1.36;max-width:44ch}
+.cover{position:relative;isolation:isolate;background:#0a2029;color:#fff1ce}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:-2}
+.cover:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#041721b8,transparent 85%);z-index:-1}
+.cover .wrap{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(25rem,53vw,39rem);padding-block:2rem 3rem}
+.strap{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--gold)}
+.deck{font-style:italic;font-size:clamp(1.4rem,3vw,2.6rem);line-height:1.23}
+.cover .code{font-size:.85rem;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:0 2rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+nav a{display:inline-block;padding:.58rem 0;text-decoration:none}
+section{padding-block:clamp(3.2rem,6vw,5.2rem)}
+section+section{border-top:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
+.split.wide{grid-template-columns:1.5fr 1fr}
+.split.tall{grid-template-columns:minmax(0,.83fr) minmax(0,1fr)}
+.split.top{align-items:start}
+.split>*{min-width:0}
+.spaced{margin-top:clamp(1.75rem,3.6vw,3.3rem)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.cols h3{border-top:1px solid var(--rule);padding-top:1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.2rem;align-items:baseline}
+dt{font-weight:600;font-size:.86rem}
+dd{margin:0}
+.dark{background:var(--sea);color:var(--paper);--rust:var(--gold);--muted:#d1d9d6;--rule:#4b666c}
+.dark a:focus-visible{outline-color:var(--gold)}
+.plate img{max-height:89vh;object-fit:contain}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem;list-style:none;padding:0;font-size:.85rem}
+.swatches li{border-top:3.75rem solid var(--c);padding-top:.55rem}
+.swatches .code{display:block;font-size:.77rem;color:var(--muted)}
+.shots{list-style:none;padding:0}
+.shots li{display:grid;grid-template-columns:2.75rem minmax(10.2rem,.85fr) minmax(0,2.15fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--rule)}
+.shots small{display:block;letter-spacing:.045em;margin-top:.25rem}
+.shots .folio{font-size:1.64rem;line-height:1.22;color:var(--rust);font-style:italic}
+.act{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.act h3{font-size:clamp(1.65rem,3.75vw,2.3rem)}
+.listen{border-top:1px solid var(--rule);padding:1rem 0;display:grid;grid-template-columns:minmax(10rem,.7fr) minmax(12rem,1.3fr) minmax(14rem,1fr);gap:1.1rem;align-items:center}
+audio{width:100%;height:2.4rem}
+.listen strong{display:block}
+code{font-size:.88em;overflow-wrap:anywhere}
+footer{padding:1.6rem 0;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+@media(max-width:800px){
+.split,.split.wide,.split.tall,.cols,.listen{grid-template-columns:1fr}
+.split.tall figure img{max-height:68vh;object-fit:contain;object-position:left}
+.cols{gap:1.5rem}.swatches{grid-template-columns:repeat(3,1fr)}
+.listen{gap:.5rem}.act{gap:0}.act .marker{margin-bottom:.75rem}
+.shots li{grid-template-columns:2rem 1fr;gap:.45rem .85rem}
+.shots li>p{grid-column:2}
+nav{gap:0 1.5rem}
+}
+@media(max-width:450px){.strap{align-items:start;flex-direction:column;gap:.4rem}h1{font-size:18.6vw}.swatches{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr;gap:.25rem}dd{margin-bottom:.75rem}}
+@page{size:A4;margin:14mm}
+@media print{
+:root{--gap:7mm}
+body{font-size:9.8pt;line-height:1.38;background:white}
+.wrap{width:100%}
+nav,.skip,audio,footer{display:none}
+.cover .wrap{min-height:74mm;padding:5mm 0}
+.cover,.dark{background:white;color:#142e39;--rust:#91361e;--muted:#405155;--rule:#aaa}
+.cover:before{display:none}
+.cover img{position:relative;height:45mm;margin-bottom:4mm;object-position:50% 28%}
+.cover .code,.strap{color:var(--rust)}
+h1{font-size:54pt}h2{font-size:29pt}h3,.act h3{font-size:17pt}
+.deck,.lead{font-size:14pt}
+section{padding:4mm 0}
+section:not(#story){break-before:page}
+.split.tall img{max-height:87mm;object-fit:contain}
+.act{break-after:avoid} .act h3{margin:0 0 1mm} .act{margin-top:4mm}
+.shots li>p{grid-column:auto}.shots li,.listen{font-size:9pt}
+#boards h2{margin-bottom:2mm}
+
+.spaced,.act{margin-top:5mm}
+figure,img,svg,dl,.shots li,.listen,.cols>div{break-inside:avoid}
+h2,h3,.act,.label{break-after:avoid}
+.shots li{padding:2.2mm 0;gap:3mm;grid-template-columns:7mm 44mm 1fr}
+.shots small,.marker,.label,figcaption b{font-size:7.8pt}
+.shots .folio{font-size:13pt}
+.shots small{margin-top:.3mm}
+figcaption,.fine{font-size:8.5pt}
+.plate img{max-height:156mm}
+.split,.split.tall,.split.wide{grid-template-columns:1fr 1fr}
+.cols{grid-template-columns:repeat(3,1fr);gap:4mm}
+.listen{grid-template-columns:34mm 1fr;padding:2.5mm 0}
+a{text-decoration:none;color:inherit}
+.swatches{grid-template-columns:repeat(6,1fr);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to story</a>
+<header class="cover">
+  <img src="../game/assets/cyclorama.png" width="1536" height="1024" alt="">
+  <div class="wrap">
+    <div class="strap label"><span>✧ &nbsp; Production bible</span><span>Extended cut &nbsp; / &nbsp; 30 Dec 2026</span></div>
+    <div><h1>AZRA</h1><p class="deck">A universe between frames</p></div>
+    <p class="code">A playable stop-motion film · Prologue, three acts and coda</p>
+  </div>
+</header>
+<nav class="wrap" aria-label="Contents">
+  <a href="#story">01 Story</a><a href="#azra">02 Azra</a><a href="#rig">03 Puppet</a>
+  <a href="#bench">04 Bench</a><a href="#cabin">04B Cabin</a><a href="#boards">05 Shots</a><a href="#rescue">06 Rescue</a>
+  <a href="#sound">07 Sound</a><a href="#handoff">08 Handoff</a>
+</nav>
+<main>
+<section id="story" class="wrap">
+  <div class="split wide">
+    <div>
+      <div class="label">01 &nbsp; / &nbsp; Direction</div><h2>Who tapped back?</h2>
+      <p class="lead">For 713 mornings, Azra has tapped the brass key on her speaking tube. Two knocks mean “Are you there?” The other cabins have never answered.</p>
+      <p>This morning, the player makes the call. Something stirs inside a compass on the old dock. The star goes quiet. As the camera retreats, wires come into view and a wooden edge cuts across the sky. The player can reach into the set and give Azra her next frame.</p>
+    </div>
+    <div><h3>What each gives the other</h3>
+      <dl><dt>I</dt><dd><strong>Azra frees Wick.</strong> Seat a brass pin and wind the heart. Wait for the little wings to spread.</dd>
+      <dt>II</dt><dd><strong>Wick catches Azra.</strong> Set the saddle under her falling boots and open the wings to carry her weight.</dd>
+      <dt>III</dt><dd><strong>Azra lets Wick go.</strong> Turn the lid into a mirror and set the flight path home. Giving the star its heartbeat leaves Wick without one.</dd></dl>
+    </div>
+  </div>
+  <p class="lead spaced">At dawn she finds him on the deck. She pulls one thread from her scarf. This is a repair she knows how to make.</p>
+  <p class="fine spaced"><b>How to read this edition.</b> “Approved” marks a design choice. “In the build” describes the source at this checkpoint. “Tested” identifies a recorded check. “Review” marks a question for the next screening.</p>
+</section>
+<section id="azra" class="wrap">
+  <div class="label">02 &nbsp; / &nbsp; Character development &nbsp; · &nbsp; Approved</div>
+  <h2>The Sailmaker</h2>
+  <div class="split wide">
+    <figure><a href="../art/concepts/01-lineup.png"><img src="../art/concepts/01-lineup.png" width="1536" height="1024" alt="Three original design options. A holds a coil, B shelters a glowing lamp, C stands with her spanner and a long red scarf."></a>
+      <figcaption><b>01 / Lineup</b> ImageGen concept study. The approved character is C, at right. Open any plate to inspect the full image.</figcaption>
+    </figure>
+    <div>
+      <p class="lead">Keep C’s nerve and B’s curiosity.</p>
+      <p>When Azra hears the tapping, give her a moment to decide whether to trust it. One eyebrow goes up before the other. She inclines her ear, settles her shoulders and only then allows herself a smile.</p>
+      <p>Frame the brass key and the outstretched hand together. Keep the worn belt and boots in view at the dock. Save the strongest change in her face for the moment Wick lifts off the table.</p>
+    </div>
+  </div>
+  <div class="split tall spaced">
+    <figure><a href="../art/puppet/azra-sailmaker.png"><img src="../art/puppet/azra-sailmaker.png" width="1024" height="1536" alt="Front A-pose reference with high goggles, freckled olive face, rolled cuffs, wide stitched ivory trousers and worn lace-up boots."></a>
+      <figcaption><b>02 / A-pose</b> Input to the Tripo model. The hands clear the hips and the two boots sit flat.</figcaption>
+    </figure>
+    <div>
+      <h3>Costume continuity</h3>
+      <p>Weather the ivory sailcloth at the cuffs, knees and hems. Leave the navy mends visible and the repair spacing uneven. Preserve the dark break between sleeve and pouch.</p>
+      <p>The silver goggles sit high above the eyes. Grease collects in the creases. Protect the angular nose and the freckles when lighting a close-up.</p>
+      <h3 class="spaced">Two different weights</h3>
+      <p>Attach the plait to the skull and the scarf to the chest. The braid follows a heavy arc after a turn. The cloth responds to the first breath of wind. The base pose leaves both loose lengths free for separate animation.</p>
+      <p class="fine"><b>Continuity.</b> The short tie belongs to the base sculpt. The separate braid moves with the head. Watch the loose scarf against the sleeve when Azra leans toward the brass key.</p>
+    </div>
+  </div>
+</section>
+<section id="rig" class="dark">
+  <div class="wrap">
+    <div class="label">03 &nbsp; / &nbsp; Puppet department &nbsp; · &nbsp; In the build</div>
+    <h2>What survives the clay pass?</h2>
+    <figure class="plate"><a href="../art/puppet/turnaround.png"><img src="../art/puppet/turnaround-proof.png" width="1536" height="1344" alt="Front, profile, rear and three-quarter views of the same base mesh. The top row has finished materials. The lower row shows the sculpt in neutral gray."></a>
+      <figcaption><b>03 / Turnaround</b> Blender inspection render. Open the 3840 × 3360 plate to check the cheek in profile, the goggle rims and folds at the neck. The gray pass removes the normal map. Neither row includes the animated scarf or braid extensions.</figcaption>
+    </figure>
+    <div class="cols spaced">
+      <div><h3>Rest shape</h3><p>Blender reduced the source to 139,499 triangles for the study. The browser puppet has 35,099 triangles, a 2048² color map, and 1024² surface and normal maps. The pouch sits on negative X.</p></div>
+      <div><h3>Fifteen joints</h3><p>Hip, chest and head anchor the skeleton. Each side adds upper arm, elbow, hand, thigh, knee and boot. Pairs of neighboring joints share the fabric at each fold.</p></div>
+      <div><h3>Expression</h3><p>Four separate lid and brow controls work alongside gaze, hope and surprise. A shader paints the eyes in the sculpt’s rest coordinates. Watch the far eye as the nose turns across it.</p></div>
+    </div>
+  </div>
+</section>
+<section id="bench" class="wrap">
+  <div class="label">04 &nbsp; / &nbsp; The bench &nbsp; · &nbsp; In the build</div>
+  <h2>Two things with a heart</h2>
+  <div class="split">
+    <figure><a href="../benchmark/ember.png"><img src="../benchmark/ember.png" width="1280" height="800" alt="Amber star at the center of a brass and petrol blue pocket instrument, open on hand-stitched russet leather."></a>
+    <figcaption><b>04 / Ember</b> Cycles lighting study. Read the reflection along the brass rim and the worn line of stitching under the gauge.</figcaption></figure>
+    <figure><a href="../benchmark/instrument-review.png"><img src="../benchmark/instrument-review.png" width="1440" height="820" alt="Open navigation instrument with brass screws, transparent lid, articulated hinge and star dial against a gray background."></a>
+    <figcaption><b>05 / Hinge test</b> Blender inspection of the game asset. The pin sits left of the face. The lid turns around local Y and the dial around local Z.</figcaption></figure>
+  </div>
+  <div class="split top spaced">
+    <div><h3>Ember, the compass</h3>
+    <p>The lid has two jobs. First Azra needs its hinge to open. Later the player turns its glass toward the failing star. Leave the brass guide visible against the enamel so that a tiny adjustment reads from the bench.</p></div>
+    <div><h3>Wick, the mechanical bird</h3>
+    <p>The sculpted bird replaced the early sail-panel swift. The game uses 36,900 triangles from a Tripo feather study. Nine bones carry body, head, tail and a shoulder, wrist and tip on each side. The lamp pulses on the breast. It dims when we find him back in the cabin.</p></div>
+  </div>
+  <div class="split spaced"><figure><img loading="lazy" src="../art/wick/wick-source.png" alt="Wick with outstretched enamel feathers, brass hinges and a star-shaped light"><figcaption>Wick · ImageGen design reference</figcaption></figure><figure><img loading="lazy" src="../art/wick/wick-review.png" alt="Wick front and profile in Blender"><figcaption>Runtime mesh · <a href="../art/wick/rig-reference.md">Joint positions and bind space</a></figcaption></figure></div>
+  <h3 class="spaced">Pigments on the miniature</h3>
+  <ul class="swatches">
+    <li style="--c:#142e39">Ink <span class="code">#142E39</span></li>
+    <li style="--c:#296370">Deck enamel <span class="code">#296370</span></li>
+    <li style="--c:#49b7b0">Sea glass <span class="code">#49B7B0</span></li>
+    <li style="--c:#c44028">Scarlet <span class="code">#C44028</span></li>
+    <li style="--c:#e39b47">Brass <span class="code">#E39B47</span></li>
+    <li style="--c:#ffdf9d">Ivory <span class="code">#FFDF9D</span></li>
+  </ul>
+  <p class="fine spaced">Palette for the dock and its brass fittings, before lighting. Start with a warm rim on the metal. Let the windows lose power as the star falters. Save the broadest gold light for the flight home.</p>
+  <div class="split top spaced">
+    <div><h3>Set scale</h3>
+    <p>Y points up. Positive Z faces the lens. In the miniature convention one stage unit represents about 17.8&nbsp;cm. The room and the ship share one scene. The camera reveals the backing and suspension wires as it moves out.</p></div>
+    <dl><dt>1.35 units</dt><dd>Azra in her boots · 24 cm</dd><dt>2.58 units</dt><dd>Wick’s rest span at the bridge · 46 cm</dd><dt>4 units</dt><dd>Clear crossing · 71 cm</dd><dt>12.4 units</dt><dd>Painted sky width · 2.2 m</dd></dl>
+  </div>
+</section>
+<section class="wrap" id="cabin">
+  <div class="label">04B &nbsp; / &nbsp; The Loom &nbsp; · &nbsp; Cabin set</div>
+  <h2>One window, two mornings</h2>
+  <div class="split top">
+    <figure><a href="../cabin/review.png"><img src="../cabin/review.png" loading="lazy" width="1440" height="810" alt="Azra behind the walnut worktop between a wall of thread spools and a brass porthole opening onto deep blue space."></a>
+      <figcaption><b>Cabin / Wide</b> Blender framing study with the resting puppet. Leave the center of the table free. The speaking tube and the hoop take turns here.</figcaption></figure>
+    <figure><a href="../cabin/detail.png"><img src="../cabin/detail.png" loading="lazy" width="1440" height="810" alt="A closer view of the goggles, cheek and red scarf against the edge of the brass window."></a>
+      <figcaption><b>Cabin / Detail</b> The rim outlines her face. The red wool must remain legible next to the warm lamplight. Both plates precede the runtime poses and props.</figcaption></figure>
+  </div>
+  <div class="cols spaced">
+    <div><h3>The room</h3><p>Handbound ledgers, bobbins, shears and a pincushion occupy the edges. A real hole in the wall centers the sky at X 0.60, Y 1.31. Its 1.08-unit radius frames the change from cool morning to amber light. In the game, a banded blue planet turns the gold rings into a familiar landmark.</p></div>
+    <div><h3>The call</h3><p>Open close and ease back until the tube is in reach. The brass key dips and three rings leave the horn. The player sets the pause between knocks.</p></div>
+    <div><h3>The answer</h3><p>Return to the same worktop, Y 0.65. The hoop tips upright. A stitched scarlet star lifts from the cloth, turns once and shrinks into the cage over Wick’s heart. His wingbeat brings her gaze up.</p></div>
+  </div>
+  <p class="fine spaced"><a href="../cabin/README.md">Lighting and camera studies</a> · <a href="../game/cabin.mjs">Runtime cabin</a> · <a href="../game/heart.mjs">Hoop and thread</a></p>
+</section>
+<section id="boards" class="wrap">
+  <div class="label">05 &nbsp; / &nbsp; Storyboard &nbsp; · &nbsp; In the build</div>
+  <h2>The cut, beat by beat</h2>
+  <p>The twelve dock shots keep their numbers. The cabin opens and closes the film. Each named clock starts at zero. <b>In</b> leads to a freeze, the <b>bench</b> waits for the player, and <b>play</b> shows the result.</p>
+  <p class="fine"><b>Replay timing.</b> 18.10 s in the cabin, 68.95 s on the dock and 33.65 s back in the cabin give a nominal 120.70 s. A first play also includes thinking, editing, brief holds after input and any retries.</p>
+  <div class="act"><h3>Prologue &nbsp; The call</h3><span class="marker">Alone</span></div>
+  <ol class="shots">
+    <li><span class="folio">P1</span><div><b>Another morning</b><small>Dawn · 0–9.4 s</small></div><p>Start on her lids opening. Ease out past the turned brass horn. Each morning she calls the other cabins. Two knocks ask if anyone is there.</p></li>
+    <li><span class="folio">P2</span><div><b>Our interval</b><small>Player · Two taps</small></div><p>Tap the key. Let the first ring fade or cut across it with a second knock. Ignore a double tap closer than 0.15 s. Retain the gap within 0.22–1.60 s. Hold for 0.52 s after the second tap.</p></li>
+    <li><span class="folio">P3</span><div><b>713 mornings</b><small>Echo · 0–8.7 s</small></div><p>Watch her listen. Let the number land. The first sign of company comes from the old dock. On replay the two recorded knocks sound near the start of this shot.</p></li>
+  </ol>
+  <div class="act"><h3>I &nbsp; The loose pin</h3><span class="marker">Listen</span></div>
+  <ol class="shots">
+    <li><span class="folio">01</span><div><b>Wake</b><small>In · 0–3.8 s</small></div><p>Cut from the horn to Azra on the deck. Follow her short approach. The windows begin to dim before the camera finds the compass.</p></li>
+    <li><span class="folio">02</span><div><b>Question</b><small>In · 3.8–7.2 s</small></div><p>Widen toward the instrument. Two metal taps, a wait, one answering chirr. Hold the beat before the smile.</p></li>
+    <li><span class="folio">03</span><div><b>Reveal</b><small>In · 7.2–10.6 s</small></div><p>Continue backward through the edge of the illusion. Find the wooden stage and the loose pin. At the bench, seat it and wind the hand to the star.</p></li>
+    <li><span class="folio">04</span><div><b>A visitor</b><small>Play · 0–8.2 s</small></div><p>Move back in. The lid swings free. Wick opens above the instrument. Let Azra’s hand rise as the little bird turns.</p></li>
+  </ol>
+  <div class="act"><h3>II &nbsp; The broken span</h3><span class="marker">Leap</span></div>
+  <ol class="shots" start="5">
+    <li><span class="folio">05</span><div><b>Lost footing</b><small>In · 0–3.4 s</small></div><p>Track her off the left lip. Separate the boots against the sky. A tilted deck and the idle lights tell us the landing has gone.</p></li>
+    <li><span class="folio">06</span><div><b>Hold</b><small>In · 3.4–6.6 s</small></div><p>Reveal the wires again. At the bench, set Wick’s approach at frame 48. Spread the wings and scrub forward to test the catch.</p></li>
+    <li><span class="folio">07</span><div><b>Catch</b><small>Play · 0–4.2 s</small></div><p>Wind back. Let the bridge snap. Follow the fall to the saddle. A successful contact pushes Wick down before the climb.</p></li>
+    <li><span class="folio">08</span><div><b>Dismount</b><small>Play · 4.2–7.1 s</small></div><p>Wick tips away toward the lens. Azra lands on the right lip. Give the weight time to settle.</p></li>
+  </ol>
+  <div class="act"><h3>III &nbsp; The last exposure</h3><span class="marker">Home</span></div>
+  <ol class="shots" start="9">
+    <li><span class="folio">09</span><div><b>Find the light</b><small>In · 0–7.45 s</small></div><p>Frame the pair at the far edge. Pull back to the mirror. At the bench, aim the reflection and move the two flight keys into their rings.</p></li>
+    <li><span class="folio">10</span><div><b>Let go</b><small>Play · 0–11.85 s</small></div><p>Clear the machinery, dive through the nearer light and bank toward the far one. The camera follows Wick into the painted depth.</p></li>
+    <li><span class="folio">11</span><div><b>Rekindle</b><small>Play · 11.7–16.5 s</small></div><p>Overlap the end of the flight. Dust draws inward, then scatters. The star and bridge windows brighten with the returning pulse.</p></li>
+    <li><span class="folio">12</span><div><b>Wait</b><small>Play · 16–29 s</small></div><p>Return to Azra. Her raised arm marks 26.16 and 26.57 s. Only the opening pair of knocks plays. Follow her expression through the silence. The audible answer belongs to the cabin.</p></li>
+  </ol>
+  <div class="act"><h3>Coda &nbsp; A small repair</h3><span class="marker">Thread</span></div>
+  <ol class="shots">
+    <li><span class="folio">C1</span><div><b>What came back</b><small>Return · 0–9.65 s</small></div><p>Cut to Wick, still beside the hoop. The captions tell us where she found him, what the star took and where the red thread came from. Hold the room around him.</p></li>
+    <li><span class="folio">C2</span><div><b>Five eyelets</b><small>Player · Six touches</small></div><p>Follow the light clockwise by twos. Return to the first eyelet to bind the thread. A wrong touch leaves the seam intact. The finished star holds for 0.8 s.</p></li>
+    <li><span class="folio">C3</span><div><b>The transfer</b><small>Reunion · 0–6.64 s</small></div><p>The hoop lowers. At 3.05 s the star lifts from the worktop, with its loose thread trailing behind. Follow the arc into Wick’s chest.</p></li>
+    <li><span class="folio">C4</span><div><b>First wingbeat</b><small>Reunion · 6.62–16 s</small></div><p>The light rises before the bird. Wick clears the table by 10.48 s. Move into a two-shot, let her eyes follow him, then leave a breath before the question.</p></li>
+    <li><span class="folio">C5</span><div><b>“I’m here.”</b><small>Reunion · 16–24 s</small></div><p>Repeat the player’s opening rhythm. Wait one more second after the second knock for the returning chirr. Hold the words from 18.5 to 22.1 s. Pull back on both of them.</p></li>
+  </ol>
+  <div class="split top spaced">
+    <div><h3>Closing the seam</h3>
+      <p>Number clockwise from the top. The player chooses <b>1 → 3 → 5 → 2 → 4 → 1</b>. The first touch anchors the thread. Five lengths cross the hoop. Each correct touch reveals another part of the same mesh.</p>
+      <p class="fine">Replay fits the span between the first and last correct touches into 1.95 s, preserving their relative spacing. Older takes without six timestamps receive evenly spaced stitches.</p></div>
+    <figure>
+      <svg viewBox="0 0 520 295" role="img" aria-labelledby="loom-title loom-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="loom-title">Stitch route through five brass eyelets</title><desc id="loom-desc">Clockwise from the top, connect eyelets one, three, five, two, four, then one again to close the star.</desc>
+        <rect width="520" height="295" fill="#102e37"/>
+        <g fill="none" stroke="#ce9653"><circle cx="260" cy="149" r="129" stroke-width="6"/><circle cx="260" cy="149" r="118" stroke-dasharray="5 6"/></g>
+        <path d="M260 45 321 233 161 117 359 117 199 233Z" fill="none" stroke="#fe7960" stroke-width="5" stroke-linejoin="round"/>
+        <g fill="#173941" stroke="#e8bb7c" stroke-width="3"><circle cx="260" cy="45" r="16" fill="#ffd27e"/><circle cx="359" cy="117" r="16"/><circle cx="321" cy="233" r="16"/><circle cx="199" cy="233" r="16"/><circle cx="161" cy="117" r="16"/></g>
+        <g fill="#fff1d8" font-family="monospace" font-size="18" text-anchor="middle"><text x="260" y="51" fill="#142e39">1</text><text x="359" y="123">2</text><text x="321" y="239">3</text><text x="199" y="239">4</text><text x="161" y="123">5</text></g>
+      </svg>
+      <figcaption><b>Stitch chart</b> The top eyelet is the anchor and the tie-off.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="rescue" class="dark">
+  <div class="wrap">
+    <div class="label">06 &nbsp; / &nbsp; Motion study &nbsp; · &nbsp; Tested</div>
+    <h2>Where the boots meet the bird</h2>
+    <div class="split wide spaced">
+      <figure>
+        <svg viewBox="0 0 560 478" role="img" aria-labelledby="graph-title graph-note" xmlns="http://www.w3.org/2000/svg">
+          <title id="graph-title">A rescue on frame 48</title>
+          <desc id="graph-note">The girl leaps from the left. Wick rises from behind the bridge. They meet at the origin and sink slightly before climbing together. The dashed lower arc shows Azra continuing to fall on a missed take.</desc>
+          <rect width="560" height="478" fill="#102e37"/>
+          <g stroke="#44616a" fill="none" stroke-dasharray="2 6"><path d="M280 35V450 M20 280H540 M20 109H540"/></g>
+          <g stroke="#e5c495" stroke-width="5"><path d="M15 109H72 M488 109H545"/></g>
+          <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="72.0,109.0 78.7,102.1 85.4,96.0 92.1,90.7 98.8,86.2 105.5,82.6 112.3,79.8 119.0,77.9 125.7,76.7 132.4,76.4 139.1,77.0 145.8,78.3 152.5,80.5 159.2,83.6 165.9,87.4 172.6,92.1 179.4,97.6 186.1,104.0 192.8,111.1 199.5,119.1 206.2,128.0 212.9,137.6 219.6,148.1 226.3,159.5 233.0,171.6 239.7,184.6 246.5,198.4 253.2,213.1 259.9,228.6 266.6,244.9 273.3,262.0 280.0,280.0" stroke="#fff2d2"/>
+            <polyline points="414.5,451.7 403.9,444.6 393.6,437.7 383.8,430.8 374.5,424.1 365.5,417.5 356.9,410.9 348.8,404.5 341.1,398.1 333.8,391.9 327.0,385.8 320.5,379.7 314.5,373.8 308.9,367.9 303.7,362.2 299.0,356.6 294.6,351.0 290.7,345.6 287.2,340.3 284.1,335.0 281.5,329.9 279.2,324.9 277.4,319.9 276.0,315.1 275.0,310.3 274.5,305.7 274.4,301.2 274.6,296.7 275.1,291.1 274.6,277.1 276.2,271.6 280.0,280.0" stroke="#74dfcc"/>
+            <polyline points="280.0,280.0 286.7,295.9 293.4,306.7 300.1,312.5 306.7,313.3 312.2,309.5 316.7,302.0 320.7,291.5 324.5,278.6 328.5,264.0 333.0,248.2 338.1,231.8 344.0,215.2 350.7,198.8 358.3,183.1 366.6,168.3 375.6,154.7 385.0,142.5 394.6,131.9 404.0,123.0 412.9,115.8 420.8,110.3 427.6,106.4 434.3,103.4 441.0,101.2 447.7,99.8 454.5,99.3 461.2,99.6 467.9,100.7 474.6,102.6 481.3,105.4 488.0,109.0" stroke="#ffba62"/>
+            <polyline points="280.0,280.0 281.5,284.2 283.0,288.4 284.5,292.6 286.0,296.9 287.5,301.2 289.1,305.6 290.6,310.0 292.1,314.4 293.6,318.9 295.1,323.5 296.6,328.1 298.1,332.7 299.6,337.3 301.1,342.0 302.6,346.8 304.2,351.6 305.7,356.4 307.2,361.3 308.7,366.2 310.2,371.1 311.7,376.1 313.2,381.2 314.7,386.3 316.2,391.4 317.7,396.6 319.3,401.8 320.8,407.0 322.3,412.3 323.8,417.7 325.3,423.0 326.8,428.4" stroke="#ed9174" stroke-dasharray="6 8"/>
+            <polyline points="423.0,109.0 425.0,107.9 426.9,107.0 428.6,106.4 430.2,106.1 431.6,106.0 432.8,106.2 433.9,106.6 434.9,107.3 435.7,108.3 436.4,109.6 436.9,111.1 437.2,112.8 437.4,114.8 437.4,117.1 437.3,119.7 437.1,122.5 436.7,125.6 436.1,128.9 435.4,132.5 434.5,136.4 433.5,140.5 432.3,144.9 431.0,149.5 429.5,154.5 427.9,159.6 426.1,165.1 424.1,170.8 422.1,176.7 419.8,183.0 417.4,189.5 414.9,196.2" stroke="#74dfcc"/>
+          </g>
+          <g fill="#ffba62"><circle cx="280" cy="280" r="7"/><circle cx="423" cy="109" r="5"/></g>
+          <g fill="#fff2d2" font-family="monospace" font-size="17"><text x="40" y="51">Azra</text><text x="482" y="83">96</text><text x="185" y="291">48</text><text x="402" y="83">81</text><text x="439" y="445" fill="#74dfcc">Wick</text><text x="227" y="428" fill="#ed9174">Miss</text></g>
+        </svg>
+        <figcaption><b>06 / Trajectory plot</b> Front projection sampled from the four-second simulation. Ivory follows the boots. Teal follows the saddle. Gold marks the successful climb. Depth and costume offsets are omitted.</figcaption>
+      </figure>
+      <div>
+        <h3>Three frames to inspect</h3>
+        <dl>
+          <dt>48</dt><dd>On the centered take the foot and saddle anchors meet at the origin. Off-center approaches can catch earlier or later.</dd>
+          <dt>81</dt><dd>The anchors separate at 3.375 seconds. A small hop clears the lip while Wick folds away.</dd>
+          <dt>96</dt><dd>At the 4-second endpoint, the landing anchor is at X = 2 and Y = 1.8. Check the planted heel against the lip.</dd>
+        </dl>
+        <p class="fine spaced">The bench timeline has 96 intervals. Smooth flight samples the path continuously. Stepped flight holds poses for two frames on a 24 fps timeline. The camera follows the unquantized path in either mode. The played rescue includes a push in and a slower traversal.</p>
+      </div>
+    </div>
+    <div class="cols spaced">
+      <div><h3>Reach</h3><p>Measure the nearest separation of the two free paths in three dimensions. A small error can be corrected just before contact. A wider miss keeps both paths separate.</p></div>
+      <div><h3>Support</h3><p>At least 55% spread is required to carry her. Too little support buckles the wings even when the aim is right. Increasing spread also shortens the braking dip.</p></div>
+      <div><h3>Verification</h3><p>Six rescue test groups cover timing, contact, transitions, aiming, seeking and folded wings. The nearest-pass sweep compares 441 control positions with an independent reference.</p></div>
+    </div>
+  </div>
+</section>
+<section id="sound" class="wrap">
+  <div class="label">07 &nbsp; / &nbsp; Listening room &nbsp; · &nbsp; Nine cues</div>
+  <h2>Two taps and a silence</h2>
+  <p class="lead">Play the opening knocks twice. The first time, listen for the gap. The second time, listen for who answers.</p>
+  <div class="spaced">
+    <div class="listen"><div><strong>Alone</strong><span class="marker">Prologue &nbsp; / &nbsp; 19 s</span></div>
+      <p>Begin in the cabin with Azra alone. Hold the space between her knocks open for the player. Entering the dock cuts the cue.</p>
+      <audio controls preload="none" aria-label="Alone, opening music" src="../game/assets/alone.mp3"></audio></div>
+    <div class="listen"><div><strong>Cabin</strong><span class="marker">Room &nbsp; / &nbsp; 7 s</span></div>
+      <p>The same sound returns at dawn. Short extracts mark each correct eyelet as the thread crosses the hoop.</p>
+      <audio controls preload="none" aria-label="Cabin, room and sewing sound" src="../game/assets/cabin.mp3"></audio></div>
+    <div class="listen"><div><strong>Listen</strong><span class="marker">I &nbsp; / &nbsp; 22 s</span></div>
+      <p>Quiet pairs of glassy notes hang in the air. A bowed string answers after a pause. Low plucks start a pulse.</p>
+      <audio controls preload="none" aria-label="Listen, music from the first act" src="../game/assets/listen.mp3"></audio></div>
+    <div class="listen"><div><strong>Leap</strong><span class="marker">II &nbsp; / &nbsp; 18 s</span></div>
+      <p>The low pulse moves forward. Short bow strokes gather under the same bright questions. The climb breaks off.</p>
+      <audio controls preload="none" aria-label="Leap, music from the second act" src="../game/assets/leap.mp3"></audio></div>
+    <div class="listen"><div><strong>Home</strong><span class="marker">III &nbsp; / &nbsp; 29 s</span></div>
+      <p>Strings and horns build as the star brightens. The score falls away for two knocks. In this act we hear only the first second of the sound effect.</p>
+      <audio controls preload="none" aria-label="Home, music from the third act" src="../game/assets/home.mp3"></audio></div>
+    <div class="listen"><div><strong>Thread</strong><span class="marker">Coda &nbsp; / &nbsp; 24 s</span></div>
+      <p>Begin as the sewn star lights. The heartbeat joins at 6.57 s and the closing exchange begins at 16 s. Give the answer room to land.</p>
+      <audio controls preload="none" aria-label="Thread, reunion cue" src="../game/assets/thread.mp3"></audio></div>
+    <div class="listen"><div><strong>Heart</strong><span class="marker">Loop &nbsp; / &nbsp; 4 s</span></div>
+      <p>Four double beats. Each second starts with a small click near 0.07 and a softer tick near 0.36.</p>
+      <audio controls preload="none" aria-label="Four double heartbeats" src="../game/assets/heart.mp3"></audio></div>
+    <div class="listen"><div><strong>Question</strong><span class="marker">Foley &nbsp; / &nbsp; 3 s</span></div>
+      <p>Two bright metal knocks. Then a wait long enough to wonder if anyone heard them. A spring chirps back.</p>
+      <audio controls preload="none" aria-label="Two knocks and Wick’s reply" src="../game/assets/taps.mp3"></audio></div>
+    <div class="listen"><div><strong>Rescue</strong><span class="marker">Foley &nbsp; / &nbsp; 6.7 s</span></div>
+      <p>Ratchet, fracture, a rush of air and a saddle thud. The release precedes two boots touching down. A miss cuts away before the catch.</p>
+      <audio controls preload="none" aria-label="Bridge rescue effects" src="../game/assets/rescue.mp3"></audio></div>
+  </div>
+  <p class="fine spaced">The players above isolate the nine MP3s. Durations are source lengths. The game loops, excerpts and layers them. In the reunion it plays two isolated knocks with the opening interval, then starts the answer one second after the second knock. <b>Review.</b> Can the listener recognize their own rhythm inside the music?</p>
+</section>
+<section id="handoff" class="wrap">
+  <div class="label">08 &nbsp; / &nbsp; Editorial &amp; handoff</div>
+  <h2>Keep the take</h2>
+  <div class="split top">
+    <div>
+      <h3>What the player leaves behind</h3>
+      <p>The take retains the gap between knocks, the pin and winding, the catch position and spread, the mirror angle, two flight keys and the accepted stitch times. At the dock, drag the handle or focus it and press the arrows. Z undoes a change. Comma and period step the timeline where scrubbing is available.</p>
+      <p>The last dock act fixes depth and lets the player choose X and Y. Switch key focuses the other numbered handle. The first key lies 1.10 units behind the bridge plane. The second lies 2.90 units behind it. The curve passes through each at a third and two thirds of the flight. A miss stops at the first failed ring.</p>
+      <p class="fine"><b>Tested.</b> Five flight tests check the path and its boundaries. Three hoop tests check the star, wrong touches and rewind. Six rescue tests cover the crossing. These are motion and logic checks.</p>
+    </div>
+    <div>
+      <h3>Replay and capture</h3>
+      <p>Replay skips discarded attempts and the time spent at the bench. To change a dock act during playback, choose <b>Edit this shot</b> or press <b>R</b>. The pin and winding reset for Act I, the catch reopens at frame 48 for II, and III asks for a new mirror angle. A successful revision returns to the end card and keeps the other acts. The cabin and recording modes lock this control.</p>
+      <p>Where browser storage is available, <b>Replay my last film</b> restores the last completed take. Escape exits a replay. <b>Record film</b> requests 24 fps from the canvas with the Web Audio mix, then offers a WebM or MP4 download if supported. Page captions sit outside the canvas and are absent from this capture.</p>
+      <p class="fine"><b>Review.</b> Compare the saved cut with the live reunion. Check the cloth, the first wingbeat and the audible reply after the player’s second knock.</p>
+    </div>
+  </div>
+  <div class="spaced">
+    <h3>Where the work lives</h3>
+    <dl>
+      <dt>Direction</dt><dd><a href="direction.md">Continuity log</a> and <a href="../art/puppet/turnaround.md">puppet plate notes</a>. Use the approved image for color and the neutral cast for joint placement.</dd>
+      <dt>Models</dt><dd><code>game/assets</code> contains both Tripo-derived puppets, the Blender cabin, workshop and compass, and painted sky. The rigging, bridge, face controls, braid, scarf and solar effects are built in code.</dd>
+      <dt>Motion</dt><dd><a href="../game/rescue.mjs">Rescue</a> evaluates the near pass. <a href="../game/flight.mjs">Flight</a> evaluates the two keys. <a href="../game/chapter.mjs">Chapter</a> places the camera, actors and light in the room.</dd>
+      <dt>Playback</dt><dd><a href="../game/bookends.mjs">Bookends</a> times the call and repair. <a href="../game/story.mjs">Story</a> owns actions and transitions. <a href="../game/orchestra.mjs">Orchestra</a> schedules the sound. <a href="../game/record.mjs">Record</a> captures a replay.</dd>
+      <dt>Verification</dt><dd>Use <code>npm test</code> for motion checks. Compare a miss, a barely supported catch and a stronger lift. Check the other side of the plait and a full rewind.</dd>
+      <dt>Delivery</dt><dd><code>npm run build</code> prepares local playback and a static site. Preserve the Three.js license. Keep original generation files, working takes, review material and this internal reference outside the runtime package.</dd>
+    </dl>
+  </div>
+  <p class="fine spaced"><b>Review.</b> After a first play, ask why the bird is still when he comes back, what Azra gives him and who answers the last two knocks. Let the viewer tell the ending in their own words.</p>
+</section>
+</main>
+<footer class="wrap"><span>AZRA &nbsp; / &nbsp; Local production reference</span><a href="#top">Back to cover ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "azra-between-frames",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test game/*.test.mjs",
+    "start": "node serve.mjs",
+    "build": "node tools/pack.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

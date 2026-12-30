@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZRA · A Universe Between Frames</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/game/stage.css">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<body>
+<main id="play">
+<canvas id="lens" aria-label="Azra and Wick on the miniature set. Use the on-screen handles or focus a handle and press the arrow keys."></canvas>
+<div id="shade"></div>
+<header hidden id="mast"><div class="word">A<span>Z</span>RA</div><div id="cut" class="cut">II &nbsp; / &nbsp; THE BROKEN SPAN</div></header>
+<div id="card" hidden><h1>AZRA</h1><p>A universe between frames</p><button id="start">Begin the film &nbsp; →</button><button id="resume" hidden>Replay my last film</button></div>
+<button id="motion" aria-pressed="true" title="Switch between smooth and stepped flight" hidden>Smooth flight</button>
+<button id="sound" hidden>Sound on</button>
+<button class="peg" id="pin2" aria-label="Flight key 2" hidden></button>
+<button class="peg" id="pin" aria-label="Position Wick" title="Drag to set this pose" hidden></button>
+<div id="threading" hidden></div><button id="knock" aria-label="Knock on the speaking tube" hidden>Tap</button>
+<div id="line" aria-live="off"></div><section id="dock" hidden>
+<div id="caption" aria-live="polite">Give her the next frame.</div>
+<div id="hint">Drag Wick under her boots. Open his wings.</div>
+<div id="controls">
+<button id="undo" title="Undo last change (Z)" aria-label="Undo last change">↶</button>
+<label id="aim" hidden><span id="aimLabel">Mirror</span><input aria-labelledby="aimLabel" type="range" min="0" max="100" id="tilt"></label><button id="keys" hidden>Switch key</button><label id="wings">Wings <input type="range" min="0" max="100" value="25" id="spread"></label>
+<label id="scrub">Frame <span id="frame">48</span><input aria-label="Frame" type="range" min="0" max="96" id="timeline" value="48"></label>
+<button id="run">▶ &nbsp; Play take</button>
+<a id="save" hidden>Save film</a><button id="export" hidden>Record film</button><button id="restart" hidden>Start over</button></div></section>
+<button id="retake" hidden>Edit this shot · R</button>
+<button id="skip" hidden>Skip to bench →</button>
+<aside id="load">Setting the stage…</aside>
+</main>
+<script type="module">import(location.search.includes("study")?"/game/main.mjs":"/game/story.mjs")</script>
+</body></html>
